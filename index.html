@@ -9,6 +9,29 @@
    belge: aynı klasöre yüklediğiniz dosyanın adı (.html, .pdf...). Belge yoksa "belge" ve "belgeYazisi" satırlarını silin. */
 const VIDEOLAR = [
   {
+    baslik: "Yapay zekâ ile haftada 3 saat kazanmak mümkün mü?",
+    aciklama: "Sizin yapay zekâ yatırımınız hangi işinizi değiştirdi? Cevabınızı seçin, ilk adımınızı görün.",
+    video: "https://youtube.com/shorts/UzrMAyaDb-4", // video yayınlanınca bağlantısını bu tırnakların arasına yapıştırın, "Videoyu izle" düğmesi kendiliğinden çıkar
+    belge: "yapay-zeka.html",
+    belgeYazisi: "Kısa testi çöz",
+  },
+  {
+    baslik: "Yapay zekâ yanlış fiyat gönderirse sorumlusu kim?",
+    aciklama: "Siz hangi işi yapay zekâya onaysız bırakmazsınız? Cevabınızı seçin, ilk adımınızı görün.",
+    video: "", // video yayınlanınca bağlantısını bu tırnakların arasına yapıştırın, "Videoyu izle" düğmesi kendiliğinden çıkar
+    yayin: "2027-01-04T12:10:00+03:00", // kart, bu saat gelmeden ve video bağlantısı eklenmeden görünmez
+    belge: "otomasyon.html",
+    belgeYazisi: "Kısa testi çöz",
+  },
+  {
+    baslik: "İşi bilen tek kişi yarın ayrılırsa ne olur?",
+    aciklama: "Sizde hangi iş tek kişinin aklında duruyor? Cevabınızı seçin, ilk adımınızı görün.",
+    video: "", // video yayınlanınca bağlantısını bu tırnakların arasına yapıştırın, "Videoyu izle" düğmesi kendiliğinden çıkar
+    yayin: "2027-01-05T12:10:00+03:00", // kart, bu saat gelmeden ve video bağlantısı eklenmeden görünmez
+    belge: "hafiza.html",
+    belgeYazisi: "Kısa testi çöz",
+  },
+  {
     baslik: "Teklif onayı neden bu kadar uzun sürüyor?",
     aciklama: "Sizde bir teklif kaç onaydan geçiyor? Cevabınızı seçin, ilk adımınızı görün.",
     video: "https://youtube.com/shorts/jPa31EoUy3M",
@@ -65,6 +88,6 @@ a:focus-visible{outline:3px solid #1F7A55;outline-offset:3px}</style></head><bod
 <main id="liste"></main>
 <script>{
 const ekle=(ust,ad,yazi,ozellik)=>{const e=document.createElement(ad);e.textContent=yazi||'';Object.assign(e,ozellik);ust.append(e);return e};
-for(const v of VIDEOLAR){const k=ekle(document.getElementById('liste'),'article');ekle(k,'h2',v.baslik);if(v.aciklama)ekle(k,'p',v.aciklama);
+for(const v of VIDEOLAR){if(v.yayin&&(!v.video||Date.now()<Date.parse(v.yayin)))continue;const k=ekle(document.getElementById('liste'),'article');ekle(k,'h2',v.baslik);if(v.aciklama)ekle(k,'p',v.aciklama);
   const d=ekle(k,'div','',{className:'d'});if(v.video)ekle(d,'a','Videoyu izle',{href:v.video,className:'v'});if(v.belge)ekle(d,'a',v.belgeYazisi||'Belgeyi aç',{href:v.belge})}
 }</script></body></html>
